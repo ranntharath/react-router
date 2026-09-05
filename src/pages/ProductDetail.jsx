@@ -1,15 +1,27 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
-import { products } from "./ProductPage";
+
 
 
 function ProductDetail() {
+  const [product, setProduct] = useState({})
 
    const param =  useParams()
    const id = param.id
 
-   const product =  products.find(pro=> pro.id == id)
-  
+   const getProduct = async ()=>{
+    try{
+      const res = await fetch(`http://localhost:8000/products/${id}`)
+      const data = await res.json()
+      setProduct(data)
+
+    }catch(error){
+      console.log(error)
+    }
+   }
+   useEffect(()=>{
+    getProduct()
+   },[])
 
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-10">
@@ -28,8 +40,8 @@ function ProductDetail() {
           {/* Product Image */}
           <div className="flex min-h-[500px] items-center justify-center bg-gray-100 p-8">
             <img
-              src={product.image}
-              alt={product.name}
+              src={product?.image}
+              alt={product?.name}
               className="h-[550px] w-full object-contain mix-blend-multiply"
             />
           </div>
@@ -64,11 +76,11 @@ function ProductDetail() {
             {/* Price */}
             <div className="mt-8 flex items-center gap-3">
               <span className="text-3xl font-bold text-gray-900">
-                ${product.finalPrice.toFixed(2)}
+                ${product?.finalPrice?.toFixed(2)}
               </span>
 
               <span className="text-lg text-gray-400 line-through">
-                ${product.basePrice.toFixed(2)}
+                ${product?.basePrice?.toFixed(2)}
               </span>
 
               <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-600">
