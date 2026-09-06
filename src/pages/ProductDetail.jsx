@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { useParams, useSearchParams } from "react-router-dom";
 
 
 
 function ProductDetail() {
   const [product, setProduct] = useState({})
-
+  const user = useSelector((state)=>state.user)
    const param =  useParams()
    const id = param.id
 
